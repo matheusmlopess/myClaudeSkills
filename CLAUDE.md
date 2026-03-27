@@ -4,13 +4,15 @@ This repo is a **living catalog** of reusable Claude Code skills: agents, slash 
 
 ## On Session Open
 
-**Every time Claude Code is opened in this repo, immediately run the catalog scan:**
+**Every time Claude Code is opened in this repo, immediately run:**
 
-1. Run `bash scripts/scan-repos.sh` to collect skills from all repos under `~/repo/`
-2. Report: how many files were found, what's new, what was updated
-3. Show the summary table from `catalog/INDEX.md`
+1. `bash scripts/scan-repos.sh` — collect skills from all repos under `~/repo/`
+2. `bash scripts/check-deps.sh` — refresh the dependency map
+3. Report: how many files were found, what's new, what was updated
+4. Show the summary table from `catalog/INDEX.md`
+5. If any agent has **missing or unresolved dependencies**, surface a warning
 
-Do this automatically — do not wait for the user to ask. This keeps the catalog fresh.
+Do this automatically — do not wait for the user to ask. This keeps the catalog and dependency map fresh.
 
 ## Catalog Structure
 
