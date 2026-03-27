@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/magooo/repo/myClaudeSkils/scripts/document-change.sh"
+          },
+          {
+            "type": "command",
+            "command": "/home/magooo/repo/myClaudeSkils/scripts/render-mermaid.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/magooo/repo/myClaudeSkils/scripts/track-commit.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/magooo/repo/myClaudeSkils/scripts/audit-gate.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
