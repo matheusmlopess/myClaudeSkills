@@ -4,15 +4,25 @@ This repo is a **living catalog** of reusable Claude Code skills: agents, slash 
 
 ## On Session Open
 
-**Every time Claude Code is opened in this repo, immediately run:**
+**Every time Claude Code is opened in this repo, run these three commands in order:**
 
-1. `bash scripts/scan-repos.sh` — collect skills from all repos under `~/repo/`
-2. `bash scripts/check-deps.sh` — refresh the dependency map
-3. Report: how many files were found, what's new, what was updated
-4. Show the summary table from `catalog/INDEX.md`
-5. If any agent has **missing or unresolved dependencies**, surface a warning
+1. `bash scripts/check-self.sh` — detect any in-repo changes to `.claude/agents/`, `.claude/commands/`, or `scripts/` that haven't been synced to `catalog/` yet
+2. `bash scripts/scan-repos.sh` — collect skills from all other repos under `~/repo/`
+3. `bash scripts/check-deps.sh` — refresh the dependency map
 
-Do this automatically — do not wait for the user to ask. This keeps the catalog and dependency map fresh.
+Then report:
+- Any in-repo definition files that changed (from check-self.sh)
+- How many external files were added/updated/skipped (from scan-repos.sh)
+- The summary table from `catalog/INDEX.md`
+- Any agents with missing or unresolved dependencies (from check-deps.sh)
+
+If `check-self.sh` reports unsynchronized local changes, prompt the user:
+```
+Local .claude/ changes detected. Sync to catalog now? [y/n]
+```
+If yes, run: `bash scripts/check-self.sh --sync`
+
+Do all of this automatically — do not wait for the user to ask.
 
 ## Catalog Structure
 
