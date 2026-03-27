@@ -2,7 +2,7 @@
 # Auto-documentation hook — triggered by PostToolUse (Edit/Write/MultiEdit)
 # Reads JSON from stdin, extracts file info, appends a DEVLOG entry via claude
 
-PROJECT_ROOT="/home/magooo/repo/myClaudeSkils"
+PROJECT_ROOT="/home/magooo/repo/myClaudeSkills"
 DEVLOG="$PROJECT_ROOT/docs/DEVLOG.md"
 RAWLOG="$PROJECT_ROOT/docs/RAW_LOG.md"
 

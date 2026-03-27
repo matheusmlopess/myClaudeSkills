@@ -3,7 +3,7 @@
 # Checks for: unresolved CRITICAL findings, pending audit flag, stale audit
 # Outputs visible warnings to the user when action is needed
 
-PROJECT_ROOT="/home/magooo/repo/myClaudeSkils"
+PROJECT_ROOT="/home/magooo/repo/myClaudeSkills"
 SECURITY_REPORT="$PROJECT_ROOT/docs/SECURITY_REPORT.md"
 AUDIT_META="$PROJECT_ROOT/docs/.audit-meta.json"
 AUDIT_NEEDED="$PROJECT_ROOT/docs/.audit-needed"

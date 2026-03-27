@@ -2,7 +2,7 @@
 # PostToolUse hook — detects Mermaid blocks in edited files and auto-renders to SVG
 # Triggered after Edit / Write / MultiEdit
 
-PROJECT_ROOT="/home/magooo/repo/myClaudeSkils"
+PROJECT_ROOT="/home/magooo/repo/myClaudeSkills"
 DIAGRAMS_DIR="$PROJECT_ROOT/diagrams"
 MMDC="/home/magooo/.npm-global/bin/mmdc"
 PUPPETEER_CFG="$PROJECT_ROOT/.puppeteer.json"

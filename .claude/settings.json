@@ -6,11 +6,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/magooo/repo/myClaudeSkils/scripts/document-change.sh"
+            "command": "/home/magooo/repo/myClaudeSkills/scripts/document-change.sh"
           },
           {
             "type": "command",
-            "command": "/home/magooo/repo/myClaudeSkils/scripts/render-mermaid.sh"
+            "command": "/home/magooo/repo/myClaudeSkills/scripts/render-mermaid.sh"
           }
         ]
       },
@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/magooo/repo/myClaudeSkils/scripts/track-commit.sh"
+            "command": "/home/magooo/repo/myClaudeSkills/scripts/track-commit.sh"
           }
         ]
       }
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/magooo/repo/myClaudeSkils/scripts/audit-gate.sh"
+            "command": "/home/magooo/repo/myClaudeSkills/scripts/audit-gate.sh"
           }
         ]
       }
