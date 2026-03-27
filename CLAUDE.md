@@ -1,74 +1,66 @@
-# Claude Project Instructions
+# myClaudeSkills — Skills Catalog
 
-## Project Overview
-<!-- Describe what this project does -->
+This repo is a **living catalog** of reusable Claude Code skills: agents, slash commands, CLAUDE.md snippets, hooks, and scripts — collected from all projects under `~/repo/`.
 
-## Architecture
-<!-- High-level architecture notes -->
+## On Session Open
 
-## Conventions
-<!-- Coding style, naming conventions, etc. -->
+**Every time Claude Code is opened in this repo, immediately run the catalog scan:**
 
-## Documentation Preferences
+1. Run `bash scripts/scan-repos.sh` to collect skills from all repos under `~/repo/`
+2. Report: how many files were found, what's new, what was updated
+3. Show the summary table from `catalog/INDEX.md`
 
-### Diagram Format Selection
+Do this automatically — do not wait for the user to ask. This keeps the catalog fresh.
 
-When a response would benefit from a diagram (flowchart, architecture, sequence, workflow, process, system design), always ask the user to choose a format before generating — unless the user already specified one in their request.
+## Catalog Structure
 
-Present this prompt (concisely):
+```
+catalog/
+├── agents/        — Reusable Claude subagents (.md files with frontmatter)
+├── commands/      — Slash commands (/command-name.md files)
+├── claude-md/     — CLAUDE.md files from each project (full copies)
+└── INDEX.md       — Auto-generated index of all cataloged skills
+```
+
+Each file has a `# source: <repo-name>` comment at the top indicating its origin.
+If two repos share a filename, the copy is prefixed: `reponame--filename.md`.
+
+## Importing Skills Into Another Project
+
+Use `/import-skills <target-repo-path>` to interactively pick skills from the catalog and copy them into another project's `.claude/` folder.
+
+## Available Commands
+
+| Command | What it does |
+|---|---|
+| `/scan-catalog` | Re-scan all repos and update the catalog |
+| `/import-skills <path>` | Import selected skills into a target project |
+
+## Diagram Format Selection
+
+When a response would benefit from a diagram, ask the user to choose:
 
 ```
 Diagram needed. Which format?
 [1] Mermaid — rich, renders to SVG automatically (default)
 [2] ASCII box-drawing — Unicode, lightweight, terminal-friendly
 [3] Graph-easy ASCII — simple +--+ style
-
-Press 1 or Enter for Mermaid, or choose 2/3.
 ```
 
-**Rules:**
-- Default is Mermaid (option 1 / Enter) — the auto-render hook will fire automatically
-- If user says "ascii", "quick", or "sketch" in their request → skip asking, use format 2
-- If user says "mermaid" in their request → skip asking, use format 1
-- For Mermaid: use `graph TD` unless another direction fits better
-- For ASCII box-drawing: use Unicode characters (┌─┐│└┘├┤┬┴┼─▼▶)
-- For Graph-easy: use `+--+` / `|` style
-- Never generate a diagram without asking first (unless format was specified)
-- **Always save every diagram to a file**, regardless of format:
-  - Format 1 (Mermaid) → `diagrams/<topic>.mmd` (hook auto-renders to SVG)
-  - Format 2 (ASCII box) → `diagrams/<topic>-ascii.txt`
-  - Format 3 (Graph-easy) → `diagrams/<topic>-grapheasy.txt`
-  - Use a short kebab-case name derived from the topic (e.g. `auth-flow`, `rag-pipeline`)
+- Default is Mermaid (option 1 / Enter)
+- If user says "ascii" → use format 2; if "mermaid" → use format 1
+- Always save diagrams: Mermaid → `diagrams/<topic>.mmd`, ASCII → `diagrams/<topic>-ascii.txt`
 
 ## Commit & Push Behavior
 
-After completing any task that involved creating or modifying files, always ask:
-
+After completing any task that modified files, ask:
 ```
-Files changed. Commit and push?
-[y] Yes — stage all, commit, push
-[n] No — skip for now
-[c] Custom — I'll specify files/message
+Files changed. Commit and push?  [y] Yes  [n] No  [c] Custom
 ```
+Default is yes (Enter = y). Always include the Co-Authored-By trailer.
 
-- Default is yes (Enter = y)
-- If user says "commit and push" anywhere → do it immediately without asking
-- Use a descriptive commit message summarizing what changed
-- Always include the Co-Authored-By trailer
+## Conventions
 
-### Markdown (MD) Output Requirement
-
-For all requests involving documentation, structured content, formatted text, specifications, guides, reports, instructions, policies, or any deliverable intended to be in Markdown:
-
-- Always generate the entire response in valid Markdown format.
-- Always output the entire response inside a single Markdown code block.
-- Do not include any text outside the code block.
-- Do not split the response into multiple code blocks.
-- Do not add explanations before or after the code block unless explicitly requested.
-- Use proper Markdown structure with appropriate headings (`#`, `##`, `###`), lists, tables, bold, italics, blockquotes, and inline code where appropriate.
-- Avoid HTML unless explicitly requested.
-- Ensure consistent heading hierarchy and clean, professional formatting.
-- If clarification is required, ask before generating the Markdown. Otherwise, default to a single Markdown code block output automatically.
-
-## Agent Notes
-<!-- Notes on agents in .claude/agents/ -->
+- Never edit files inside `catalog/` manually — managed by the scanner
+- To add a new skill: add it to the source project's `.claude/` folder, then `/scan-catalog`
+- `catalog/INDEX.md` is always auto-generated — do not edit directly
