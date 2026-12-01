@@ -123,7 +123,7 @@ catalog/
 
 | Script | Usage | Purpose |
 |---|---|---|
-| `scripts/scan-repos.sh` | session open / `/scan-catalog` | Copy skills from all other repos into `catalog/` |
+| `scripts/scan-repos.sh` | session open / `/scan-catalog` | Copy skills from the public repos in `scripts/scan-allowlist.txt` into `catalog/` (refuses personal/, career/, private repos) |
 | `scripts/check-self.sh` | session open / `/scan-catalog` | Detect in-repo changes to `.claude/` or `scripts/` not yet synced to `catalog/` |
 | `scripts/check-self.sh --sync` | on prompt | Sync detected local changes into `catalog/` and re-run dep check |
 | `scripts/check-deps.sh` | session open / `/scan-catalog` | Analyze all catalog agents for dependencies; generate `catalog/DEPENDENCIES.md` |

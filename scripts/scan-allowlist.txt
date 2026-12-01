@@ -1,0 +1,11 @@
+# Repos whose .claude/agents, .claude/commands and CLAUDE.md may be copied into this PUBLIC catalog.
+# One path per line, relative to $REPO_ROOT (default ~/repo). Only list repos that are public on GitHub.
+# scan-repos.sh refuses personal/, career/ and worktrees/ even if listed, and skips any repo whose GitHub
+# visibility is not PUBLIC when `gh` is available.
+agentfactory/AgentFactory
+agentfactory/agentfactory-harness
+agentfactory/docs-system
+tooling/myAgenticSetup
+tooling/open-multi-agent
+extensions/jsx-runner-extension
+extensions/react-extension

@@ -7,7 +7,7 @@ This repo is a **living catalog** of reusable Claude Code skills: agents, slash 
 **Every time Claude Code is opened in this repo, run these three commands in order:**
 
 1. `bash scripts/check-self.sh` — detect any in-repo changes to `.claude/agents/`, `.claude/commands/`, or `scripts/` that haven't been synced to `catalog/` yet
-2. `bash scripts/scan-repos.sh` — collect skills from all other repos under `~/repo/`
+2. `bash scripts/scan-repos.sh` — collect skills from the public repos listed in `scripts/scan-allowlist.txt` (this catalog is public)
 3. `bash scripts/check-deps.sh` — refresh the dependency map
 
 Then report:
