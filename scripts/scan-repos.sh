@@ -1,12 +1,17 @@
 #!/bin/bash
-# scan-repos.sh — Scans all repos under ~/repo/ and updates the skills catalog
+# scan-repos.sh — Copies skills from the repos in scripts/scan-allowlist.txt into the catalog
 # Usage: bash scripts/scan-repos.sh
+#
+# This catalog is PUBLIC. Only allowlisted repos are read; personal/, career/ and worktrees/ are refused even if
+# listed, and a repo whose GitHub visibility is not PUBLIC is skipped when `gh` is available.
 
 set -euo pipefail
 
-REPO_ROOT="/home/magooo/repo"
+REPO_ROOT="${REPO_ROOT:-$HOME/repo}"
 SELF="myClaudeSkills"
-CATALOG="$REPO_ROOT/$SELF/catalog"
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CATALOG="$SELF_DIR/catalog"
+ALLOWLIST="$SELF_DIR/scripts/scan-allowlist.txt"
 AGENTS_DIR="$CATALOG/agents"
 COMMANDS_DIR="$CATALOG/commands"
 CLAUDE_MD_DIR="$CATALOG/claude-md"
@@ -56,12 +61,40 @@ copy_to_catalog() {
   fi
 }
 
-# Scan each repo
-for repo_path in "$REPO_ROOT"/*/; do
+# Is this repo public on GitHub? (yes / no / unknown when gh or the remote is unavailable)
+is_public() {
+  local slug
+  command -v gh >/dev/null 2>&1 || { echo unknown; return; }
+  slug=$(git -C "$1" remote get-url origin 2>/dev/null | sed -E 's#.*github\.com[:/]##; s#\.git$##') || true
+  [ -n "$slug" ] || { echo unknown; return; }
+  case "$(gh repo view "$slug" --json visibility -q .visibility 2>/dev/null)" in
+    PUBLIC) echo yes ;;
+    "") echo unknown ;;
+    *) echo no ;;
+  esac
+}
+
+[ -f "$ALLOWLIST" ] || { echo "scan-repos: missing $ALLOWLIST" >&2; exit 1; }
+
+# Scan each allowlisted repo
+while IFS= read -r entry || [ -n "$entry" ]; do
+  entry="${entry%%#*}"; entry="$(echo "$entry" | xargs)"
+  [ -n "$entry" ] || continue
+  case "$entry" in
+    personal|personal/*|career|career/*|worktrees|worktrees/*|/*|*..*)
+      echo "scan-repos: refusing '$entry' (private area or unsafe path)" >&2; continue ;;
+  esac
+  repo_path="$REPO_ROOT/$entry"
+  [ -d "$repo_path" ] || { echo "scan-repos: skipping '$entry' (not found)" >&2; continue; }
   repo_name=$(basename "$repo_path")
 
   # Skip self
   [ "$repo_name" = "$SELF" ] && continue
+
+  if [ "$(is_public "$repo_path")" = "no" ]; then
+    echo "scan-repos: skipping '$entry' (not public on GitHub; this catalog is public)" >&2
+    continue
+  fi
 
   REPOS_SCANNED=$((REPOS_SCANNED + 1))
 
@@ -93,7 +126,7 @@ for repo_path in "$REPO_ROOT"/*/; do
       ADDED=$((ADDED + 1))
     fi
   fi
-done
+done < "$ALLOWLIST"
 
 # Generate INDEX.md
 {
