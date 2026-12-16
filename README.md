@@ -1,7 +1,7 @@
 # myClaudeSkills — Claude Code Skills Catalog
 
 A **living catalog** of reusable Claude Code skills: agents, slash commands, hooks, and scripts.
-Collected automatically from all projects under `~/repo/` and ready to import into any new project.
+Collected automatically from the public projects in `scripts/scan-allowlist.txt` and ready to import into any new project.
 
 ---
 
@@ -40,7 +40,7 @@ Collected automatically from all projects under `~/repo/` and ready to import in
 ## Quick Start
 
 ### On session open
-Claude automatically scans all repos and refreshes the catalog. No action needed.
+Claude automatically scans the allowlisted public repos and refreshes the catalog. No action needed.
 
 ### Manually refresh the catalog
 ```
@@ -123,7 +123,7 @@ catalog/
 
 | Script | Usage | Purpose |
 |---|---|---|
-| `scripts/scan-repos.sh` | session open / `/scan-catalog` | Copy skills from the public repos in `scripts/scan-allowlist.txt` into `catalog/` (refuses personal/, career/, private repos) |
+| `scripts/scan-repos.sh` | session open / `/scan-catalog` | Copy skills from the public repos in `scripts/scan-allowlist.txt` into `catalog/` (skips every repo GitHub does not confirm as public) |
 | `scripts/check-self.sh` | session open / `/scan-catalog` | Detect in-repo changes to `.claude/` or `scripts/` not yet synced to `catalog/` |
 | `scripts/check-self.sh --sync` | on prompt | Sync detected local changes into `catalog/` and re-run dep check |
 | `scripts/check-deps.sh` | session open / `/scan-catalog` | Analyze all catalog agents for dependencies; generate `catalog/DEPENDENCIES.md` |
