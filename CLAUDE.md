@@ -1,6 +1,6 @@
 # myClaudeSkills — Skills Catalog
 
-This repo is a **living catalog** of reusable Claude Code skills: agents, slash commands, CLAUDE.md snippets, hooks, and scripts — collected from all projects under `~/repo/`.
+This repo is a **living catalog** of reusable Claude Code skills: agents, slash commands, CLAUDE.md snippets, hooks, and scripts — collected from the public projects in `scripts/scan-allowlist.txt`.
 
 ## On Session Open
 
@@ -45,7 +45,7 @@ Use `/import-skills <target-repo-path>` to interactively pick skills from the ca
 
 | Command | What it does |
 |---|---|
-| `/scan-catalog` | Re-scan all repos and update the catalog |
+| `/scan-catalog` | Re-scan the allowlisted public repos and update the catalog |
 | `/import-skills <path>` | Import selected skills into a target project |
 
 ## Diagram Format Selection

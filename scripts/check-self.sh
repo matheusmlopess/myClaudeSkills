@@ -4,7 +4,7 @@
 # Optionally syncs changed local agents/commands back into catalog/
 # Usage: bash scripts/check-self.sh [--sync]
 
-REPO="/home/magooo/repo/myClaudeSkills"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG="$REPO/catalog"
 
 SYNC=false

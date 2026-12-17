@@ -2,7 +2,7 @@
 # PostToolUse hook — watches for git commit commands and sets .audit-needed flag
 # Triggered after every Bash tool call; exits quickly if not a commit
 
-PROJECT_ROOT="/home/magooo/repo/myClaudeSkills"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 AUDIT_NEEDED="$PROJECT_ROOT/docs/.audit-needed"
 
 INPUT=$(cat)

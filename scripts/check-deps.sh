@@ -5,10 +5,10 @@
 
 set -euo pipefail
 
-CATALOG="/home/magooo/repo/myClaudeSkills/catalog"
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CATALOG="$SCRIPTS_DIR/../catalog"
 AGENTS_DIR="$CATALOG/agents"
 COMMANDS_DIR="$CATALOG/commands"
-SCRIPTS_DIR="/home/magooo/repo/myClaudeSkills/scripts"
 OUTPUT="$CATALOG/DEPENDENCIES.md"
 
 # Known external tools to detect

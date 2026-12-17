@@ -2,8 +2,8 @@
 # scan-repos.sh — Copies skills from the repos in scripts/scan-allowlist.txt into the catalog
 # Usage: bash scripts/scan-repos.sh
 #
-# This catalog is PUBLIC. Only allowlisted repos are read; personal/, career/ and worktrees/ are refused even if
-# listed, and a repo whose GitHub visibility is not PUBLIC is skipped when `gh` is available.
+# This catalog is PUBLIC. Only allowlisted repos are read, and only after `gh` confirms that GitHub shows them as
+# PUBLIC. Private projects sit next to public ones in ~/repo, so an unknown visibility means skip.
 
 set -euo pipefail
 
@@ -91,10 +91,11 @@ while IFS= read -r entry || [ -n "$entry" ]; do
   # Skip self
   [ "$repo_name" = "$SELF" ] && continue
 
-  if [ "$(is_public "$repo_path")" = "no" ]; then
-    echo "scan-repos: skipping '$entry' (not public on GitHub; this catalog is public)" >&2
-    continue
-  fi
+  case "$(is_public "$repo_path")" in
+    yes) ;;
+    no) echo "scan-repos: skipping '$entry' (not public on GitHub; this catalog is public)" >&2; continue ;;
+    *) echo "scan-repos: skipping '$entry' (could not confirm that it is public; check gh and the origin remote)" >&2; continue ;;
+  esac
 
   REPOS_SCANNED=$((REPOS_SCANNED + 1))
 

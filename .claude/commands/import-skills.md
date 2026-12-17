@@ -71,7 +71,7 @@ Steps:
    - Create `<target>/.claude/agents/` and `<target>/.claude/commands/` if missing
    - Copy agent files → strip `# source:` line before writing
    - Copy command files → strip `# source:` line before writing
-   - Copy script files → update `PROJECT_ROOT` path to the target directory
+   - Copy script files into `<target>/scripts/`
    - Create empty doc files with headers (never overwrite existing)
    - Create or merge `.claude/settings.json` hooks (merge if file already exists)
 
@@ -80,6 +80,6 @@ Steps:
 Rules:
 - Never overwrite an existing file without asking first
 - Always strip the `# source:` comment when writing to target (it's catalog metadata)
-- When copying scripts, replace the PROJECT_ROOT path: `sed "s|/home/magooo/repo/myClaudeSkills|<target>|g"`
+- Scripts find their project root from their own location, so keep them in `<target>/scripts/`
 - If the target already has a `.claude/settings.json`, merge hooks rather than replace
 - Always include all transitive dependencies — do not leave the user with a broken partial import

@@ -1,6 +1,6 @@
 # Agent: catalog-scanner
 
-Scans all repos under `~/repo/` and maintains the `myClaudeSkills` catalog —
+Scans the public repos in `scripts/scan-allowlist.txt` and maintains the `myClaudeSkills` catalog —
 copying agents, commands, and CLAUDE.md files with source attribution and generating INDEX.md.
 
 ---
@@ -16,7 +16,7 @@ TRIGGER                    SKILLS                        EXPECTED RESULTS
 │  (auto via CLAUDE.md)│   │    catalog-scanner       │  │  ├── agents/         │
 │                      │──▶│    model: haiku           │  │  │   ├── proj-doc.md │
 │  /scan-catalog       │   │                          │  │  │   └── qa-test.md  │
-│  "update catalog"    │   │  1. ls ~/repo/           │  │  ├── commands/       │
+│  "update catalog"    │   │  1. Read the allowlist   │  │  ├── commands/       │
 │  "refresh skills"    │   │  2. For each repo:       │  │  │   └── run-qa.md   │
 │  "scan repos"        │   │     • .claude/agents/    │──▶  ├── claude-md/      │
 │                      │   │     • .claude/commands/  │  │  │   └── impl.ai.md  │
@@ -30,7 +30,7 @@ TRIGGER                    SKILLS                        EXPECTED RESULTS
 └──────────────────────┘   └──────────────────────────┘  └──────────────────────┘
 
 Example:
-  New project ~/repo/my-api added with 2 agents:
+  Public project my-api added to the allowlist, with 2 agents:
   → /scan-catalog triggered
   → Agent finds: my-api/.claude/agents/rate-limiter.md
   → Agent copies: catalog/agents/rate-limiter.md (with # source: my-api)
